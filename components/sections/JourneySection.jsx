@@ -128,11 +128,11 @@ const timelineData = [
     category: 'Career',
 
     content:
-      'Ready to bring machine learning, research, and practical project experience into a professional environment while continuing to build useful data-driven solutions.',
+      'Ready to bring machine learning, research, dashboard learning, and practical project experience into a professional environment while continuing to deepen my understanding of data and AI.',
 
     highlightLabel: 'Looking For',
 
-    highlight: 'ML & Data Opportunities',
+    highlight: 'Data, ML & AI Opportunities',
 
     related: [4],
 
@@ -149,12 +149,12 @@ export default function JourneySection() {
     ? {
         eyebrow: 'Perjalanan Saya',
         title: <>Jalan di balik<br />proyek-proyek.</>,
-        description: 'Dari fondasi perkuliahan menuju machine learning, riset, dan bab berikutnya. Setiap pencapaian membentuk cara saya mendekati masalah, membangun sistem, dan bekerja dengan data.',
+        description: 'Dari fondasi perkuliahan menuju machine learning, riset, dashboard, dan bab berikutnya. Setiap pencapaian membentuk cara saya mendekati masalah dan bekerja dengan data serta AI.',
       }
     : {
         eyebrow: 'My Journey',
         title: <>The path behind<br />the projects.</>,
-        description: 'From university foundations to machine learning, research, and the next chapter. Every milestone shaped how I approach problems, build systems, and work with data.',
+        description: 'From university foundations to machine learning, research, dashboards, and the next chapter. Every milestone shaped how I approach problems and work with data and AI.',
       };
 
   useEffect(() => {

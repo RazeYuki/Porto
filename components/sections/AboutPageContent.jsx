@@ -34,11 +34,11 @@ export default function AboutPageContent() {
             <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
               <h3 className="text-2xl font-bold tracking-tight">Hamdika Putra</h3>
               <p className="mt-4 text-base leading-7 text-secondary-text">{id
-                ? 'Saya lulusan Informatika Universitas AMIKOM Yogyakarta dengan fokus pada Machine Learning, Data Science, dan AI. Saya menikmati proses menemukan pola dalam data, menguji model, lalu membangun aplikasi yang dapat digunakan.'
-                : 'I am an Informatics graduate from Universitas AMIKOM Yogyakarta, focused on Machine Learning, Data Science, and AI. I enjoy finding patterns in data, testing models, and turning the results into useful applications.'}</p>
+                ? 'Saya fresh graduate Informatika cumlaude dari Universitas AMIKOM Yogyakarta dengan IPK 3.51. Saya lahir di Jakarta dan sekarang tinggal di Yogyakarta, dengan fokus pada Machine Learning, Data Science, dan AI.'
+                : 'I am a cum laude Informatics fresh graduate from Universitas AMIKOM Yogyakarta with a 3.51 GPA. I was born in Jakarta and now live in Yogyakarta, focused on Machine Learning, Data Science, and AI.'}</p>
               <p className="mt-4 text-base leading-7 text-secondary-text">{id
-                ? 'Melalui Bangkit Academy dan penelitian klasifikasi persetujuan pinjaman bank, saya mengembangkan pengalaman dari pengolahan data hingga evaluasi model. Saya terbuka untuk kolaborasi dan peluang awal karier.'
-                : 'Through Bangkit Academy and research on bank loan approval classification, I developed experience from data preparation to model evaluation. I am open to collaboration and early-career opportunities.'}</p>
+                ? 'Saya pernah mengerjakan proyek UI/UX, Android, web, dashboard, IoT, dan Machine Learning. Melalui Bangkit Academy dan penelitian klasifikasi persetujuan pinjaman bank yang terbit di jurnal SINTA 3, saya belajar mengolah data, mengevaluasi model, dan menyampaikan hasilnya. Saat ini saya memperdalam dashboard, Business Analysis, WFM, AI Agent, dan AI Automation.'
+                : 'I have worked on UI/UX, Android, web, dashboard, IoT, and Machine Learning projects. Through Bangkit Academy and my SINTA 3 bank loan approval classification publication, I learned to prepare data, evaluate models, and communicate results. I am now deepening my skills in dashboards, Business Analysis, WFM, AI Agents, and AI Automation.'}</p>
             <dl className="my-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {facts.map(([value, label], index) => (
                 <motion.div key={value} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .07 }} className="rounded-2xl border border-border-primary bg-secondary-bg p-4">

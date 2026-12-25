@@ -13,12 +13,12 @@ export default function HeroSection() {
   const { lang } = useLanguage();
   const content = lang === 'ID'
     ? {
-        greeting: 'Halo, saya Dika!',
-        subtitle: 'Lulusan Informatika dengan fokus pada Machine Learning / Data Science / AI',
+        greeting: 'Halo, saya Hamdika!',
+        subtitle: 'Fresh graduate Informatika yang fokus pada Machine Learning, Data Science, dan AI',
       }
     : {
-        greeting: "Hello, I'm Dika!",
-        subtitle: 'Informatics Graduate focused on Machine Learning / Data Science / AI',
+        greeting: "Hello, I'm Hamdika!",
+        subtitle: 'An Informatics fresh graduate focused on Machine Learning, Data Science, and AI',
       };
 
   return (
