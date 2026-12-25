@@ -3,9 +3,10 @@ import '@fontsource-variable/plus-jakarta-sans';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import PreloaderWrapper from '@/components/layout/PreloaderWrapper';
-import Script from 'next/script'; // <-- Tambahkan ini
+import Script from 'next/script';
 
 export const metadata = {
+  metadataBase: new URL('https://razeyuki.my.id'),
   title: 'Hamdika Putra | Machine Learning, Data Science & AI',
   description: 'Portfolio Hamdika Putra, an Informatics graduate focused on Machine Learning, Data Science, AI, data analysis, visualization, and practical applications.',
   keywords: ['machine learning', 'data science', 'artificial intelligence', 'data analysis', 'data visualization', 'python', 'tensorflow', 'portfolio'],
@@ -15,11 +16,11 @@ export const metadata = {
   openGraph: {
     title: 'Hamdika Putra | Machine Learning, Data Science & AI',
     description: 'Informatics graduate focused on Machine Learning, Data Science, AI, data analysis, and practical applications.',
-    url: 'https://yourportfolio.com',
+    url: 'https://razeyuki.my.id',
     siteName: 'Hamdika Putra Portfolio',
     images: [
       {
-        url: 'https://yourportfolio.com/og-image.jpg',
+        url: '/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'Hamdika Putra - Machine Learning, Data Science & AI Portfolio',
@@ -32,8 +33,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Hamdika Putra | Machine Learning, Data Science & AI',
     description: 'Informatics graduate focused on Machine Learning, Data Science, and AI.',
-    creator: '@yourtwitterhandle',
-    images: ['https://yourportfolio.com/twitter-image.jpg'],
+    images: ['/opengraph-image'],
   },
 };
 

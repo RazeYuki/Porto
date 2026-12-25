@@ -81,7 +81,7 @@ export default function AdminPage() {
       if (!response.ok) { const data = await response.json(); setError(data.error || 'Gagal mengimpor project lama.'); setMigrating(false); return; }
     }
     for (const item of certificateItems) {
-      const response = await fetch('/api/admin/items', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'certificates', item }) });
+      const response = await fetch('/api/admin/items', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'certificates', item, importLegacy: true }) });
       if (!response.ok) { const data = await response.json(); setError(data.error || 'Gagal mengimpor sertifikat lama.'); setMigrating(false); return; }
     }
     setMigrating(false);

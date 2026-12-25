@@ -27,14 +27,15 @@ const getProjectImage = (project) => {
 
 function ProjectDetail({ project, isIndonesian }) {
   const image = getProjectImage(project);
+  const projectUrl = typeof project.link === 'string' && /^https?:\/\/\S+/i.test(project.link.trim()) ? project.link.trim() : '';
   return (
     <div className="p-5 sm:p-9">
       <p className="pr-10 text-sm font-semibold text-secondary-text">{project.category} · {project.year}</p>
       <Title className="mt-3 max-w-xl text-balance text-2xl font-bold leading-tight tracking-tight sm:text-4xl">{project.title}</Title>
       <Description className="mt-5 text-[15px] leading-7 text-secondary-text">{project.overview}</Description>
-      <a href={project.link} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary-text px-5 py-3 text-sm font-semibold text-primary-bg">
+      {projectUrl && <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary-text px-5 py-3 text-sm font-semibold text-primary-bg">
         {isIndonesian ? 'Buka proyek' : 'Open project'} <ArrowUpRight size={17} />
-      </a>
+      </a>}
       <motion.div className="my-7 grid grid-cols-2 gap-3" initial="hidden" animate="visible" transition={{ staggerChildren: 0.06, delayChildren: 0.1 }}>
         {project.metrics.map(metric => (
           <motion.div key={metric.label} variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0 } }} className="rounded-2xl border border-border-primary bg-primary-bg p-4">
@@ -96,8 +97,10 @@ export default function ProjectsSection() {
   const [projectList, setProjectList] = useState(PROJECTS);
   const [active, setActive] = useState('All');
   useEffect(() => {
-    fetch('/api/content?type=projects').then((response) => response.json()).then(({ projects = [] }) => {
-      if (!projects.length) return;
+    fetch('/api/content?type=projects').then((response) => {
+      if (!response.ok) throw new Error('Projects unavailable');
+      return response.json();
+    }).then(({ projects = [] }) => {
       const dynamic = projects.map((project) => ({
         ...project,
         id: project.slug || project.id,
@@ -109,12 +112,10 @@ export default function ProjectsSection() {
         workflow: [],
         skills: project.stack || [],
       }));
-      setProjectList((current) => dynamic.reduce((merged, item) => {
-        const index = merged.findIndex((existing) => existing.id === item.id || existing.slug === item.slug);
-        if (index >= 0) merged[index] = { ...merged[index], ...item };
-        else merged.push(item);
-        return merged;
-      }, [...current]));
+      setProjectList(dynamic.map((item) => ({
+        ...PROJECTS.find((legacy) => legacy.id === item.id),
+        ...item,
+      })));
     }).catch(() => {});
   }, []);
   const filters = useMemo(() => ['All', ...new Set(projectList.map(project => project.category))], [projectList]);

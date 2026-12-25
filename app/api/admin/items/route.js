@@ -14,7 +14,7 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
-  const { type, item, id } = await request.json();
+  const { type, item, id, importLegacy } = await request.json();
   const table = tableFor(type);
   const { supabase, user } = await requireAdmin();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -26,8 +26,10 @@ export async function POST(request) {
     query = supabase.from(table).update(clean).eq('id', id);
   } else if (type === 'projects' && clean.slug) {
     query = supabase.from(table).upsert(clean, { onConflict: 'slug' });
-  } else if (type === 'certificates' && clean.title) {
-    const { data: existing } = await supabase.from(table).select('id').eq('title', clean.title).maybeSingle();
+  } else if (type === 'certificates' && importLegacy && (clean.file_url || clean.image_url)) {
+    const uniqueField = clean.file_url ? 'file_url' : 'image_url';
+    const { data: existing, error: lookupError } = await supabase.from(table).select('id').eq(uniqueField, clean[uniqueField]).maybeSingle();
+    if (lookupError) return NextResponse.json({ error: lookupError.message }, { status: 500 });
     query = existing ? supabase.from(table).update(clean).eq('id', existing.id) : supabase.from(table).insert(clean);
   } else {
     query = supabase.from(table).insert(clean);

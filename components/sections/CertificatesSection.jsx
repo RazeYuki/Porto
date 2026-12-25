@@ -220,20 +220,12 @@ export default function CertificatesSection() {
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [certificateList, setCertificateList] = useState(CERTIFICATES);
   useEffect(() => {
-    fetch('/api/content?type=certificates').then((response) => response.json()).then(({ certificates = [] }) => {
-      if (!certificates.length) return;
+    fetch('/api/content?type=certificates').then((response) => {
+      if (!response.ok) throw new Error('Certificates unavailable');
+      return response.json();
+    }).then(({ certificates = [] }) => {
       const dynamic = certificates.map((certificate) => ({ ...certificate, image: certificate.image_url || undefined, file: certificate.file_url || undefined, category: certificate.category || 'Technical & Learning', skills: certificate.skills || [] }));
-      setCertificateList((current) => dynamic.reduce((merged, item) => {
-        const index = merged.findIndex((existing) => existing.id === item.id || existing.title === item.title);
-        if (index >= 0) {
-          const next = { ...item };
-          if (!next.image) delete next.image;
-          if (!next.file) delete next.file;
-          merged[index] = { ...merged[index], ...next };
-        }
-        else merged.push(item);
-        return merged;
-      }, [...current]));
+      setCertificateList(dynamic);
     }).catch(() => {});
   }, []);
   const categories = useMemo(() => ['All', ...new Set(certificateList.map((certificate) => certificate.category || (certificate.type === 'pdf' ? 'Organizations' : 'Technical & Learning')).filter(Boolean))], [certificateList]);
