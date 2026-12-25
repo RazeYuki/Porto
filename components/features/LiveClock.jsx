@@ -29,7 +29,7 @@ const LiveClock = () => {
     // top-4: 16px dari atas
     // left-1/2: Geser ke tengah horizontal
     // -translate-x-1/2: Geser kembali ke kiri sebesar setengah lebar elemen itu sendiri untuk centering sempurna
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 text-xl font-semibold
+    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 text-sm tabular-nums font-semibold
                     text-primary-text transition-colors duration-300">
       {time}
     </div>

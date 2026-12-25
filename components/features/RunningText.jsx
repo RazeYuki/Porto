@@ -1,68 +1,21 @@
 'use client';
 
-import { useCallback, useEffect, useRef } from 'react';
-import { motion, useAnimation } from 'framer-motion';
+import { useRef } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
+import Marquee from 'react-fast-marquee';
 
-export default function RunningText({
-  textContent,
-  speed = 150,
-  direction = 'left',
-  fontSizeClass = 'text-[12vw] md:text-[8vw]',
-  accentOrbs = false,
-}) {
-  const controls = useAnimation();
-  const containerRef = useRef(null);
-  const spanRef = useRef(null);
-  const textContainerRef = useRef(null);
-
-  const animateText = useCallback(() => {
-    if (!textContainerRef.current || !spanRef.current) return;
-    const distance = spanRef.current.offsetWidth + 20;
-    if (!distance) return;
-    controls.stop();
-    controls.start({
-      x: direction === 'right' ? [-distance, 0] : [0, -distance],
-      transition: { x: { duration: distance / speed, ease: 'linear', repeat: Infinity, repeatType: 'loop' } },
-    });
-  }, [controls, direction, speed]);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) animateText();
-      else controls.stop();
-    }, { threshold: 0.1 });
-    const resizeObserver = new ResizeObserver(animateText);
-    observer.observe(container);
-    resizeObserver.observe(container);
-    return () => {
-      observer.disconnect();
-      resizeObserver.disconnect();
-      controls.stop();
-    };
-  }, [animateText, controls]);
+export default function RunningText({ textContent, speed, direction, fontSizeClass, accentOrbs }) {
+  const container = useRef(null);
+  const visible = useInView(container);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div
-      ref={containerRef}
-      className="relative w-full overflow-hidden whitespace-nowrap bg-transparent py-0"
-      style={{
-        maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
-        WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
-      }}
-    >
-      <motion.div ref={textContainerRef} className="flex flex-nowrap gap-5 whitespace-nowrap will-change-transform" animate={controls}>
-        {Array.from({ length: 4 }, (_, index) => (
-          <span
-            key={`${textContent}-${index}`}
-            ref={index === 0 ? spanRef : null}
-            className={`running-text-content block ${fontSizeClass} cursor-default font-extrabold leading-[90%] tracking-[-0.07em] ${accentOrbs ? 'running-text-content--orbs' : 'text-primary-text'}`}
-          >
-            {textContent}
-          </span>
-        ))}
-      </motion.div>
+    <div ref={container} className="w-full overflow-hidden" style={{ maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)' }}>
+      <Marquee autoFill play={visible && !reduceMotion} direction={direction} speed={speed}>
+        <span className={`block whitespace-nowrap pr-8 font-extrabold leading-[1.05] tracking-[-0.055em] ${fontSizeClass} ${accentOrbs ? 'running-text-content--orbs' : 'text-primary-text'}`}>
+          {textContent}
+        </span>
+      </Marquee>
     </div>
   );
 }

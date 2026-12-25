@@ -27,6 +27,7 @@ export default function ChromaGrid({
 
   useEffect(() => {
     const root = rootRef.current;
+    const position = positionRef.current;
 
     if (!root) return;
 
@@ -44,14 +45,14 @@ export default function ChromaGrid({
 
     const rect = root.getBoundingClientRect();
 
-    positionRef.current.x = rect.width / 2;
-    positionRef.current.y = rect.height / 2;
+    position.x = rect.width / 2;
+    position.y = rect.height / 2;
 
-    setterXRef.current(positionRef.current.x);
-    setterYRef.current(positionRef.current.y);
+    setterXRef.current(position.x);
+    setterYRef.current(position.y);
 
     return () => {
-      gsap.killTweensOf(positionRef.current);
+      gsap.killTweensOf(position);
     };
   }, []);
 
@@ -157,7 +158,7 @@ export default function ChromaGrid({
           }}
           onMouseMove={handleCardMove}
           onClick={() => handleCardClick(item.url)}
-          role={item.url ? 'link' : undefined}
+          role={item.url ? 'link' : undefined} aria-label={item.label}
           tabIndex={item.url ? 0 : undefined}
           onKeyDown={(event) => {
             if (

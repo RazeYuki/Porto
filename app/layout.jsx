@@ -1,4 +1,6 @@
 // app/layout.jsx
+import '@fontsource-variable/plus-jakarta-sans';
+import 'lenis/dist/lenis.css';
 import './globals.css';
 import PreloaderWrapper from '@/components/layout/PreloaderWrapper';
 import Script from 'next/script'; // <-- Tambahkan ini
@@ -53,12 +55,8 @@ export default function RootLayout({ children }) {
           `}
         </Script>
       </head>
-      <body className="font-sans antialiased bg-primary-bg text-primary-text transition-colors duration-300">
-        <div className="h-screen overflow-y-scroll snap-y snap-proximity overflow-x-hidden scroll-smooth">
-          <PreloaderWrapper>
-            {children}
-          </PreloaderWrapper>
-        </div>
+      <body className="font-sans antialiased bg-primary-bg text-primary-text ">
+        <PreloaderWrapper>{children}</PreloaderWrapper>
       </body>
     </html>
   );

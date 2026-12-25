@@ -1,24 +1,28 @@
 'use client';
 
 import { useEffect } from 'react';
+import { ReactLenis, useLenis } from 'lenis/react';
 import { useSearchParams } from 'next/navigation';
 
-const ScrollHandler = () => {
-  const searchParams = useSearchParams();
+const options = { autoRaf: true, anchors: true, lerp: 0.12, syncTouch: false };
+
+function SectionLink() {
+  const section = useSearchParams().get('section');
+  const lenis = useLenis();
 
   useEffect(() => {
-    const section = searchParams.get('section');
-    if (section) {
-      const el = document.getElementById(section);
-      if (el) {
-        setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }, 500);
-      }
-    }
-  }, [searchParams]);
+    if (!lenis || !section || window.location.hash) return;
+    const target = document.getElementById(section);
+    if (target) lenis.scrollTo(target, { immediate: true });
+  }, [lenis, section]);
 
   return null;
-};
+}
 
-export default ScrollHandler;
+export default function ScrollHandler() {
+  return (
+    <ReactLenis root options={options}>
+      <SectionLink />
+    </ReactLenis>
+  );
+}

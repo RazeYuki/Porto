@@ -215,7 +215,7 @@ const TextType = ({
       }
     );
 
-    gsap.to(
+    const blink = gsap.to(
       cursorRef.current,
       {
         opacity: 0,
@@ -228,15 +228,7 @@ const TextType = ({
       }
     );
 
-    return () => {
-      if (
-        cursorRef.current
-      ) {
-        gsap.killTweensOf(
-          cursorRef.current
-        );
-      }
-    };
+    return () => { blink.kill(); };
   }, [
     showCursor,
     cursorBlinkDuration,

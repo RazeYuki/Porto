@@ -20,8 +20,8 @@ const messages = [
   'Selamat Datang!',
 ];
 
-const PRELOADER_DURATION = 5000;
 const MESSAGE_INTERVAL = 800;
+const PRELOADER_DURATION = messages.length * MESSAGE_INTERVAL;
 
 const Preloader = ({
   onFinish,
@@ -124,7 +124,7 @@ const Preloader = ({
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.3,
+        duration: 0.2,
       },
     },
 
@@ -132,7 +132,7 @@ const Preloader = ({
       opacity: 0,
       y: -20,
       transition: {
-        duration: 0.3,
+        duration: 0.2,
       },
     },
   };

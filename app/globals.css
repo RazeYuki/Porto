@@ -5,7 +5,7 @@
 
 /* Pengaturan Dasar HTML dan Body */
 html, body {
-  height: 100%; /* Pastikan html dan body mengambil tinggi penuh viewport */
+  min-height: 100%;
   margin: 0;
   padding: 0;
 }
@@ -13,7 +13,7 @@ html, body {
 /* Definisi CSS Variables untuk Tema Terang dan Gelap */
 /* Ini adalah alias yang akan Anda gunakan di JSX Anda */
 :root {
-  /* Font Family - Pastikan ini sesuai dengan yang diimpor di layout.jsx */
+  --font-plus-jakarta-sans: 'Plus Jakarta Sans Variable';
   font-family: var(--font-plus-jakarta-sans, Inter, ui-sans-serif, system-ui, sans-serif);
 
   /* Tema terang */
@@ -25,6 +25,7 @@ html, body {
   --color-border-primary: #dbe2ea;
   --color-accent-light: #2563eb;
   --color-accent-dark: #1d4ed8;
+  --color-eyebrow: #75679b;
 }
 
 /* --- Tema Hitam (Dark Mode) --- */
@@ -36,6 +37,7 @@ html, body {
   --color-border-primary: #20232a;
   --color-accent-light: #3b82f6;
   --color-accent-dark: #60a5fa;
+  --color-eyebrow: #b8a9d8;
 }
 
 /* Global page background: use theme variables. Dark gradient applied only when .dark is active */
@@ -110,30 +112,6 @@ html.dark::before, body.dark::before, .dark::before {
 .animation-delay-4000 { animation-delay: 4s; }
 
 
-/* --- KODE UNTUK MENYEMBUNYIKAN SCROLLBAR (tetap berfungsi) --- */
-
-/* Menyembunyikan scrollbar untuk Webkit browsers (Chrome, Safari) */
-/* Targetkan elemen html dan div utama yang memiliki overflow-y-scroll */
-html::-webkit-scrollbar,
-.snap-y.snap-proximity::-webkit-scrollbar {
-  display: none;
-  width: 0;  /* Memastikan tidak ada lebar yang diambil */
-  height: 0; /* Memastikan tidak ada tinggi yang diambil untuk horizontal */
-}
-
-/* Menyembunyikan scrollbar untuk Firefox */
-/* Targetkan elemen html dan div utama yang memiliki overflow-y-scroll */
-html,
-.snap-y.snap-proximity {
-  scrollbar-width: none; /* Firefox */
-}
-
-/* Menyembunyikan scrollbar untuk Internet Explorer dan Edge */
-/* Targetkan elemen html dan div utama yang memiliki overflow-y-scroll */
-html,
-.snap-y.snap-proximity {
-  -ms-overflow-style: none; /* IE and Edge */
-}
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -166,3 +144,137 @@ html,
 .about-page pre, .about-page code {
   color: var(--color-text-primary) !important;
 }
+
+.section-title, .hero-title {
+  font-size: clamp(2rem, 1.45rem + 2.4vw, 3.4rem);
+  font-weight: 750;
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--color-eyebrow);
+  font-size: .68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 1.6rem;
+  height: 1px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, var(--color-eyebrow), transparent);
+}
+.hero-stage {
+  min-height: max(42rem, 100svh);
+  background: var(--color-bg-primary);
+}
+.hero-title { font-size: clamp(1.85rem, 7vw, 4.4rem); }
+.hero-subtitle {
+  max-width: 46rem;
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.hero-stage .decrypted-text { max-width: 100%; overflow-wrap: anywhere; }
+.hero-stage .decrypted-text > span { display: inline; }
+@media (max-width: 359px) {
+  .portfolio-nav nav { padding-inline: .25rem; }
+  .portfolio-nav nav > div { margin-inline: .15rem; }
+}
+.project-card {
+  background-image: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%);
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.project-icon { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.project-card:is(:hover,:focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 0 12px 35px color-mix(in srgb, var(--accent) 12%, transparent);
+  transform: translateY(-4px);
+}
+.project-thumb { background-image: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgb(4 8 22 / 62%);
+  backdrop-filter: blur(9px);
+  animation: overlay-in .22s both;
+}
+.detail-panel {
+  width: min(46rem, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: 1.6rem;
+  box-shadow: 0 30px 100px #03071645;
+  animation: detail-in .4s cubic-bezier(.2,.85,.2,1) both;
+}
+.detail-overlay[data-state="closed"] { animation: overlay-in .2s reverse both; }
+.detail-panel[data-state="closed"] { animation: detail-in .2s reverse both; }
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes detail-in { from { opacity: 0; transform: translateY(32px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (max-width: 639px) {
+  .detail-overlay { align-items: end; }
+  .detail-panel { width: 100%; border-radius: 1.5rem 1.5rem 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  @keyframes detail-in { from { transform: translateY(100%); } to { transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .detail-overlay, .detail-panel, .project-card, .running-text-content--orbs {
+    animation: none !important;
+    transition: none;
+  }
+}
+
+.skill-card {
+  background-image: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+}
+.about-socials .chroma-card {
+  aspect-ratio: auto;
+  min-height: 76px;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-primary);
+}
+.about-socials .chroma-card:hover { border-color: var(--color-accent-light); }
+.about-socials .chroma-logo { color: var(--color-text-primary); width: 28px; height: 28px; }
+.about-socials .chroma-number { display: none; }
+html:not(.dark) .about-socials .chroma-overlay,
+html:not(.dark) .about-socials .chroma-fade { background: transparent; }
+@media (hover: none) {
+  .about-socials .chroma-overlay, .about-socials .chroma-fade { display: none; }
+}
+
+.behind-heading { border-bottom: 1px solid var(--color-border-primary); }
+.achievement-card { transition: border-color .25s, box-shadow .25s; }
+.achievement-card:hover { border-color: var(--accent); box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 9%, transparent); }
+@media (prefers-reduced-motion: reduce) { .achievement-card { transition: none; } }
+
+/* Keep scrolling available without visible page or dialog scrollbars. */
+html, body { overflow-x: clip; scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar,
+.detail-panel::-webkit-scrollbar { display: none; }
+.detail-panel { scrollbar-width: none; overflow-x: hidden; }
+main { min-width: 0; }
+.theme-reveal *, .theme-reveal *::before, .theme-reveal *::after {
+  transition: none !important;
+}
+.theme-reveal::view-transition-old(root),
+.theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-reveal::view-transition-old(root) { z-index: 1; }
+.theme-reveal::view-transition-new(root) { z-index: 2; }
+.theme-reveal::view-transition-group(root) { animation-duration: 0s; }

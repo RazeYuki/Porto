@@ -847,6 +847,7 @@ export default function DecryptedText({
   return (
     <span
       ref={containerRef}
+      aria-label={text}
       className={`decrypted-text ${parentClassName}`}
       {...props}
     >
@@ -862,6 +863,7 @@ export default function DecryptedText({
 
             return (
               <span
+                aria-hidden="true"
                 key={`${text}-${index}`}
                 className={
                   revealed
@@ -869,9 +871,7 @@ export default function DecryptedText({
                     : encryptedClassName
                 }
               >
-                {char === ' '
-                  ? '\u00A0'
-                  : char}
+                {char}
               </span>
             );
           }

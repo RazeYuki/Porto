@@ -91,10 +91,12 @@ export default function Scanner({
     const container = containerRef.current;
     if (!container) return undefined;
     const props = initialPropsRef.current;
-    const renderer = new Renderer({ webgl: 2, alpha: true, premultipliedAlpha: true, antialias: false, dpr: Math.min(window.devicePixelRatio || 1, 2) });
+    const canvas = document.createElement("canvas");
+    if (!canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false })) return;
+    const renderer = new Renderer({ canvas, webgl: 2, alpha: true, premultipliedAlpha: true, antialias: false, dpr: Math.min(window.devicePixelRatio || 1, 2) });
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
-    const canvas = gl.canvas;
+
     canvas.style.cssText = 'width:100%;height:100%;display:block;';
     container.appendChild(canvas);
     const program = new Program(gl, {

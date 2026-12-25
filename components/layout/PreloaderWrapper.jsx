@@ -10,8 +10,9 @@ import Header from '@/components/layout/Header';
 import LiveClock from '@/components/features/LiveClock';
 import Preloader from '@/components/layout/Preloader';
 import { LanguageProvider } from '@/components/providers/LanguageProvider';
+import { usePathname } from 'next/navigation';
 
-const FADE_DURATION = 500;
+const FADE_DURATION = 80;
 
 const PreloaderWrapper = ({
   children,
@@ -25,6 +26,15 @@ const PreloaderWrapper = ({
     isPreloaderVisible,
     setIsPreloaderVisible,
   ] = useState(true);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const shouldSkip = pathname !== '/' || window.sessionStorage.getItem('portfolio-preloader-seen') === 'true';
+    if (!shouldSkip) return;
+    if (pathname !== '/') window.sessionStorage.setItem('portfolio-preloader-seen', 'true');
+    setIsPreloaderVisible(false);
+    setAppReady(true);
+  }, [pathname]);
 
   /*
   |--------------------------------------------------------------------------
@@ -48,6 +58,7 @@ const PreloaderWrapper = ({
 
       setTimeout(() => {
         setAppReady(true);
+        window.sessionStorage.setItem('portfolio-preloader-seen', 'true');
 
         /*
         |--------------------------------------------------------------------------

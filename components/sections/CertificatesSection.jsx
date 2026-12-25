@@ -1,9 +1,12 @@
 'use client';
+/* eslint-disable @next/next/no-img-element */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import DetailDialog from '@/components/ui/DetailDialog';
+import { Title, Description } from '@radix-ui/react-dialog';
 import Image from 'next/image';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Award, ChevronDown, ChevronUp, ExternalLink, FileText, GraduationCap, Search, X } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Award, ChevronDown, ChevronUp, ExternalLink, FileText, GraduationCap, Search } from 'lucide-react';
 import { useLanguage } from '@/components/providers/LanguageProvider';
 
 const ASSET_PATH = '/sertifikasi/';
@@ -48,6 +51,7 @@ const FEATURED_CERTIFICATES = [
   {
     id: 'bangkit-2024',
     title: 'Bangkit Academy 2024 Batch 2',
+    category: 'Programs',
     issuer: 'Bangkit Academy',
     year: '2025',
     file: 'bangkit.jpeg',
@@ -104,6 +108,7 @@ const OTHER_PDF_FILES = [
   'E Sertifikat Hamdika Putra  (5).pdf',
 ].map((file, index) => ({
   id: `document-${index + 1}`,
+  image: `previews/organization-legacy-${String(index + 1).padStart(2, '0')}.jpg`,
   title: index === 5 ? 'Informatics Student Association Certificate' : 'Organization & Professional Development Certificate',
   issuer: 'Informatics Student Association',
   year: index < 6 ? '2023' : '2024',
@@ -113,10 +118,10 @@ const OTHER_PDF_FILES = [
   skills: ['Leadership', 'Organization'],
 }));
 
-const CERTIFICATES = [...FEATURED_CERTIFICATES, ...OTHER_COURSERA_IMAGES, ...OTHER_PDF_FILES];
+export const CERTIFICATES = [...FEATURED_CERTIFICATES, ...OTHER_COURSERA_IMAGES, ...OTHER_PDF_FILES];
 
 function CertificatePreview({ certificate, className = '' }) {
-  const hasPdf = certificate.type === 'pdf' || certificate.file?.endsWith('.pdf');
+  const hasPdf = !certificate.image && (certificate.type === 'pdf' || certificate.file?.endsWith('.pdf'));
   
   if (hasPdf) {
     return (
@@ -129,7 +134,7 @@ function CertificatePreview({ certificate, className = '' }) {
     );
   }
 
-  const imageSrc = certificate.file || certificate.image;
+  const imageSrc = certificate.image || certificate.file;
   if (!imageSrc) {
     return (
       <div className={`flex aspect-[16/10] items-center justify-center bg-[radial-gradient(circle_at_top,#253763,#131723_60%,#0c0e14)] ${className}`}>
@@ -140,22 +145,18 @@ function CertificatePreview({ certificate, className = '' }) {
 
   return (
     <div className="relative aspect-[16/10] w-full">
-      <Image
-        src={`${ASSET_PATH}${imageSrc}`}
-        alt={certificate.title}
-        fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className={`object-cover object-center ${className}`}
-      />
+      <img src={imageSrc.startsWith('http') || imageSrc.startsWith('/') ? imageSrc : `${ASSET_PATH}${imageSrc}`} alt={certificate.title} className={`h-full w-full object-cover object-center ${className}`} />
     </div>
   );
 }
 
-function CertificateCard({ certificate, onOpen }) {
+function CertificateCard({ certificate }) {
   const { lang } = useLanguage();
+  const category = certificate.category || (certificate.type === 'pdf' ? 'Organizations' : 'Technical & Learning');
 
   return (
-    <button type="button" onClick={() => onOpen(certificate)} className="group overflow-hidden rounded-2xl border border-[#222736] bg-[#121522] text-left shadow-[0_16px_35px_rgba(0,0,0,.2)] transition-all hover:-translate-y-1 hover:border-[#4f46e5]/70 hover:shadow-[0_22px_45px_rgba(30,64,175,.22)]">
+    <DetailDialog trigger={
+    <button type="button" className="group overflow-hidden rounded-2xl border border-[#222736] bg-[#121522] text-left shadow-[0_16px_35px_rgba(0,0,0,.2)] transition-all hover:-translate-y-1 hover:border-[#4f46e5]/70 hover:shadow-[0_22px_45px_rgba(30,64,175,.22)]">
       <div className="relative overflow-hidden bg-[#1a2030]">
         <CertificatePreview certificate={certificate} className="transition-transform duration-500 group-hover:scale-105" />
         <span className="absolute inset-0 grid place-items-center bg-[#08090b]/0 opacity-0 transition-all duration-300 group-hover:bg-[#08090b]/45 group-hover:opacity-100">
@@ -165,32 +166,25 @@ function CertificateCard({ certificate, onOpen }) {
       <div className="p-5">
         <p className="flex items-center gap-2 text-xs text-[#adb9ce]"><Award className="size-3.5 text-[#7c6cff]" /> {certificate.year}</p>
         <h3 className="mt-3 line-clamp-2 text-base font-bold leading-5 text-[#f8fafc]">{certificate.title}</h3>
+        <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#8e9bb5]">{category}</p>
         <p className="mt-1 text-xs font-semibold text-[#22d3ee]">{certificate.issuer}</p>
       </div>
     </button>
+    }>
+      <CertificateDetail certificate={certificate} />
+    </DetailDialog>
   );
 }
 
-function CertificateModal({ certificate, onClose }) {
+function CertificateDetail({ certificate }) {
   const { lang } = useLanguage();
-  useEffect(() => {
-    const onKeyDown = (event) => event.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKeyDown);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
-
-  const asset = `${ASSET_PATH}${certificate.file || certificate.image}`;
+  const rawAsset = certificate.file || certificate.image;
+  const asset = rawAsset?.startsWith('http') || rawAsset?.startsWith('/') ? rawAsset : `${ASSET_PATH}${rawAsset}`;
   const isPdf = certificate.type === 'pdf' || certificate.file?.endsWith('.pdf');
   
   return (
-    <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#020308]/80 p-4 backdrop-blur-md" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose} role="dialog" aria-modal="true" aria-label={`Detail ${certificate.title}`}>
-      <motion.article className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#2b3040] bg-[#0d1017] shadow-2xl" initial={{ opacity: 0, scale: 0.96, y: 16 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 16 }} onMouseDown={(event) => event.stopPropagation()}>
-        <button type="button" onClick={onClose} className="absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full bg-[#111827]/85 text-[#f8fafc] transition hover:bg-[#273044]" aria-label={lang === 'ID' ? 'Tutup detail sertifikat' : 'Close certificate details'}><X className="size-5" /></button>
-        <div className="bg-[#171d2b] p-4 sm:p-6">
+    <div>
+        <div className="bg-primary-bg p-4 pt-14 sm:p-6 sm:pt-14">
           {isPdf ? (
             <iframe src={`${asset}#view=FitH`} title={certificate.title} className="h-[42vh] min-h-[280px] w-full rounded-lg bg-white" />
           ) : (
@@ -205,49 +199,87 @@ function CertificateModal({ certificate, onClose }) {
           )}
         </div>
         <div className="p-6 sm:p-7">
-          <p className="flex items-center gap-2 text-sm text-[#d8a4ff]"><Award className="size-4" /> {certificate.year}</p>
-          <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#f8fafc] sm:text-3xl">{certificate.title}</h2>
-          <p className="mt-1 text-sm font-bold text-[#22d3ee]">{certificate.issuer}</p>
-          <p className="mt-5 text-sm leading-6 text-[#b6c1d4]">{certificate.description}</p>
+          <p className="flex items-center gap-2 text-sm text-secondary-text"><Award className="size-4" /> {certificate.year}</p>
+          <Title className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{certificate.title}</Title>
+          <p className="mt-1 text-sm font-bold text-accent-light">{certificate.issuer}</p>
+          <Description className="mt-5 text-base leading-7 text-secondary-text">{certificate.description}</Description>
           <div className="mt-5 flex flex-wrap gap-2">
             {certificate.skills?.map((skill) => <span key={skill} className="rounded-full border border-[#293041] bg-[#131824] px-3 py-1 text-xs text-[#c2cede]">{skill}</span>)}
           </div>
-          <a href={asset} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#76a9ff] hover:text-[#a6c5ff]"><ExternalLink className="size-4" /> {lang === 'ID' ? 'Buka file asli' : 'Open original file'}</a>
+          <a href={asset} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-accent-light hover:underline"><ExternalLink className="size-4" /> {lang === 'ID' ? 'Buka file asli' : 'Open original file'}</a>
         </div>
-      </motion.article>
-    </motion.div>
+    </div>
   );
 }
 
 export default function CertificatesSection() {
   const { lang } = useLanguage();
-  const [selectedCertificate, setSelectedCertificate] = useState(null);
   const [showAll, setShowAll] = useState(false);
-  const displayedCertificates = showAll ? CERTIFICATES : FEATURED_CERTIFICATES;
+  const [query, setQuery] = useState('');
+  const [yearFilter, setYearFilter] = useState('All');
+  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [certificateList, setCertificateList] = useState(CERTIFICATES);
+  useEffect(() => {
+    fetch('/api/content?type=certificates').then((response) => response.json()).then(({ certificates = [] }) => {
+      if (!certificates.length) return;
+      const dynamic = certificates.map((certificate) => ({ ...certificate, image: certificate.image_url || undefined, file: certificate.file_url || undefined, category: certificate.category || 'Technical & Learning', skills: certificate.skills || [] }));
+      setCertificateList((current) => dynamic.reduce((merged, item) => {
+        const index = merged.findIndex((existing) => existing.id === item.id || existing.title === item.title);
+        if (index >= 0) {
+          const next = { ...item };
+          if (!next.image) delete next.image;
+          if (!next.file) delete next.file;
+          merged[index] = { ...merged[index], ...next };
+        }
+        else merged.push(item);
+        return merged;
+      }, [...current]));
+    }).catch(() => {});
+  }, []);
+  const categories = useMemo(() => ['All', ...new Set(certificateList.map((certificate) => certificate.category || (certificate.type === 'pdf' ? 'Organizations' : 'Technical & Learning')).filter(Boolean))], [certificateList]);
+  const years = useMemo(() => ['All', ...new Set(certificateList.map((certificate) => certificate.year).filter(Boolean).sort().reverse())], [certificateList]);
+  const filteredCertificates = useMemo(() => certificateList.filter((certificate) => {
+    const haystack = `${certificate.title} ${certificate.issuer} ${(certificate.skills || []).join(' ')}`.toLowerCase();
+    const category = certificate.category || (certificate.type === 'pdf' ? 'Organizations' : 'Technical & Learning');
+    return (!query || haystack.includes(query.toLowerCase())) && (yearFilter === 'All' || certificate.year === yearFilter) && (categoryFilter === 'All' || category === categoryFilter);
+  }), [certificateList, query, yearFilter, categoryFilter]);
+  const displayedCertificates = showAll ? filteredCertificates : filteredCertificates.slice(0, FEATURED_CERTIFICATES.length);
 
   return (
     <section id="certificates" className="theme-section w-full bg-[#08090b] px-5 py-20 text-[#f8fafc] sm:px-8 lg:px-12 lg:py-24 xl:px-20">
       <div className="mx-auto max-w-7xl">
         <motion.header className="mx-auto max-w-3xl text-center" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45 }}>
-          <p className="text-xs font-bold uppercase tracking-[0.35em] text-[#b6a9d9]">{lang === 'ID' ? 'Bukti Pembelajaran' : 'Proof of Learning'}</p>
+          <p className="section-eyebrow">{lang === 'ID' ? 'Bukti / Pembelajaran' : 'Proof / Learning'}</p>
           <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.05em] text-[#f8fafc] sm:text-5xl">{lang === 'ID' ? 'Sertifikat' : 'Certificates'}</h2>
           <p className="mt-4 text-base leading-7 text-[#b6c1d4]">{lang === 'ID' ? 'Pilihan sertifikat pembelajaran, program, dan pengalaman organisasi yang telah saya selesaikan.' : 'Selected learning certificates, programs, and organizational experiences I have completed.'}</p>
         </motion.header>
 
+        <div className="mx-auto mt-10 flex max-w-4xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <label className="relative block flex-1">
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#7887a3]" />
+            <input value={query} onChange={(event) => { setQuery(event.target.value); setShowAll(false); }} placeholder={lang === 'ID' ? 'Cari sertifikat atau skill...' : 'Search certificates or skills...'} className="w-full rounded-full border border-[#29344a] bg-[#101522] py-3 pl-11 pr-4 text-sm text-[#f8fafc] outline-none placeholder:text-[#71809b] focus:border-[#6d7cff]" />
+          </label>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((category) => <button key={category} type="button" onClick={() => { setCategoryFilter(category); setShowAll(false); }} className={`rounded-full border px-3.5 py-2 text-xs font-bold transition ${categoryFilter === category ? 'border-[#f8fafc] bg-[#f8fafc] text-[#101522]' : 'border-[#29344a] text-[#aebbd0] hover:border-[#6d7cff]'}`}>{category === 'All' ? (lang === 'ID' ? 'Semua kategori' : 'All categories') : category}</button>)}
+            {years.map((year) => <button key={year} type="button" onClick={() => { setYearFilter(year); setShowAll(false); }} className={`rounded-full border px-3.5 py-2 text-xs font-bold transition ${yearFilter === year ? 'border-[#f8fafc] bg-[#f8fafc] text-[#101522]' : 'border-[#29344a] text-[#aebbd0] hover:border-[#6d7cff]'}`}>{year === 'All' ? (lang === 'ID' ? 'Semua tahun' : 'All years') : year}</button>)}
+          </div>
+        </div>
+
         <motion.div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" layout>
-          {displayedCertificates.map((certificate) => <CertificateCard key={certificate.id} certificate={certificate} onOpen={setSelectedCertificate} />)}
+          {displayedCertificates.map((certificate) => <CertificateCard key={certificate.id} certificate={certificate} />)}
         </motion.div>
 
-        <div className="mt-10 flex justify-center">
+        {!filteredCertificates.length && <div className="mt-12 rounded-2xl border border-dashed border-[#29344a] p-10 text-center text-sm text-[#9aa8c0]">{lang === 'ID' ? 'Tidak ada sertifikat yang cocok dengan pencarian.' : 'No certificates match this search.'}</div>}
+
+        {filteredCertificates.length > FEATURED_CERTIFICATES.length && <div className="mt-10 flex justify-center">
           <button type="button" onClick={() => setShowAll((current) => !current)} className="inline-flex items-center gap-2 rounded-full border border-[#34415b] bg-[#101522] px-5 py-3 text-sm font-bold text-[#dce8ff] transition hover:border-[#668cff] hover:bg-[#17223a]">
             {showAll
               ? <><ChevronUp className="size-4" /> {lang === 'ID' ? 'Sembunyikan sertifikat tambahan' : 'Hide additional certificates'}</>
-              : <><GraduationCap className="size-4" /> {lang === 'ID' ? 'Lihat semua sertifikat' : 'View all certificates'} ({CERTIFICATES.length}) <ChevronDown className="size-4" /></>}
+              : <><GraduationCap className="size-4" /> {lang === 'ID' ? 'Lihat semua sertifikat' : 'View all certificates'} ({filteredCertificates.length}) <ChevronDown className="size-4" /></>}
           </button>
-        </div>
+        </div>}
       </div>
 
-      <AnimatePresence>{selectedCertificate && <CertificateModal certificate={selectedCertificate} onClose={() => setSelectedCertificate(null)} />}</AnimatePresence>
     </section>
   );
 }

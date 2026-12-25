@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Title, Description } from '@radix-ui/react-dialog';
+import DetailDialog from '@/components/ui/DetailDialog';
 import {
   Award,
   Brain,
@@ -166,7 +169,7 @@ export default function JourneySection() {
         isolate
         z-10
         w-full
-        min-h-[980px]
+        md:min-h-[980px]
         overflow-hidden
         theme-section
         bg-[#08090b]
@@ -191,26 +194,48 @@ export default function JourneySection() {
         "
       >
         <div className="mx-auto max-w-7xl">
-          <p className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#f39ac7]">
-            <span className="h-px w-6 bg-[#e879b6]" />
-            {content.eyebrow}
-          </p>
+          <p className="section-eyebrow">{content.eyebrow}</p>
 
-          <h2 className="mt-4 text-4xl font-extrabold leading-none tracking-[-0.06em] text-[#f8fafc] sm:text-5xl lg:text-6xl">
+          <h2 className="mt-4 section-title text-[#f8fafc]">
             {content.title}
           </h2>
 
-          <p className="mt-4 max-w-2xl text-sm font-medium leading-6 text-[#d8cae4] sm:text-[15px]">
+          <p className="mt-4 max-w-2xl text-base leading-7 text-[#d8cae4]">
             {content.description}
           </p>
         </div>
       </div>
+
+      <ol className="relative z-10 mx-5 mb-16 mt-8 border-l border-[#34415b] pl-5 md:hidden">
+        {timelineData.map(({ id, title, date, content, highlight, category, icon: Icon }, index) => (
+          <motion.li key={id} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.04 }}>
+            <DetailDialog trigger={
+              <button className="mb-3 flex w-full items-center gap-4 rounded-2xl border border-[#283149] bg-[#101522] p-4 text-left text-[#f8fafc]">
+                <Icon className="shrink-0 text-[#a78bfa]" size={23} />
+                <span className="flex flex-col gap-1">
+                  <span className="text-xs text-[#aebbd0]">{date}</span>
+                  <span className="font-bold">{title}</span>
+                </span>
+                <span className="ml-auto" aria-hidden="true">+</span>
+              </button>
+            }>
+              <div className="p-6">
+                <p className="pr-10 text-sm text-secondary-text">{category} · {date}</p>
+                <Title className="my-3 text-2xl font-bold">{title}</Title>
+                <Description className="leading-7 text-secondary-text">{content}</Description>
+                <p className="mt-5 font-semibold text-accent-light">{highlight}</p>
+              </div>
+            </DetailDialog>
+          </motion.li>
+        ))}
+      </ol>
 
       {/* Timeline */}
       <div
         className="
           relative
           z-10
+          hidden md:block
           mt-[-20px]
           sm:mt-[-10px]
         "

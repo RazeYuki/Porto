@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
@@ -25,12 +26,15 @@ const ICONS = {
 export default function RadialOrbitalTimeline({
   timelineData = [],
 }) {
+  const stage = useRef(null);
+  const visible = useInView(stage);
+  const reduceMotion = useReducedMotion();
   const [activeId, setActiveId] = useState(null);
   const [rotation, setRotation] = useState(0);
   const [autoRotate, setAutoRotate] = useState(true);
 
   useEffect(() => {
-    if (!autoRotate || activeId !== null) return;
+    if (!visible || reduceMotion || !autoRotate || activeId !== null) return;
 
     const interval = setInterval(() => {
       setRotation((current) => {
@@ -40,7 +44,7 @@ export default function RadialOrbitalTimeline({
     }, 40);
 
     return () => clearInterval(interval);
-  }, [autoRotate, activeId]);
+  }, [autoRotate, activeId, visible, reduceMotion]);
 
   const activeItem = useMemo(() => {
     return (
@@ -104,7 +108,7 @@ export default function RadialOrbitalTimeline({
   };
 
   return (
-    <div className="rotl">
+    <div ref={stage} className="rotl">
       {/* Background */}
       <div className="rotl__background">
         <div className="rotl__grid" />

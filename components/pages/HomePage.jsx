@@ -1,9 +1,11 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { MotionConfig } from 'framer-motion';
 
 import HeroSection from '@/components/sections/HeroSection';
 import AboutPageContent from '@/components/sections/AboutPageContent';
+import BehindCodeSection from '@/components/sections/BehindCodeSection';
 import ToolsSection from '@/components/sections/ToolsSection';
 import CertificatesSection from '@/components/sections/CertificatesSection';
 import JourneySection from '@/components/sections/JourneySection';
@@ -20,24 +22,28 @@ const ScrollHandler = dynamic(
 
 export default function HomePage() {
   return (
-    <main>
-      <ScrollHandler />
+    <MotionConfig reducedMotion="user">
+      <main>
+        <ScrollHandler />
 
-      <HeroSection />
+        <HeroSection />
 
-      <AboutPageContent />
+        <AboutPageContent />
 
-      <ToolsSection />
+        <BehindCodeSection />
 
-      <JourneySection />
+        <ProjectsSection />
 
-      <CertificatesSection />
+        <ToolsSection />
 
-      <QuoteSection />
+        <JourneySection />
 
-      <ProjectsSection />
+        <CertificatesSection />
 
-      <MusicPlayerTrigger />
-    </main>
+        <QuoteSection />
+
+        <MusicPlayerTrigger />
+      </main>
+    </MotionConfig>
   );
 }

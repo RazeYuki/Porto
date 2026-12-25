@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import './ProfileCard.css';
 
@@ -155,9 +156,11 @@ export default function ProfileCard({
         {/* Profile image */}
 
         <div className="profile-card-image-wrapper">
-          <img
+          <Image
             src={avatarUrl}
             alt={name}
+            fill
+            sizes="(max-width: 640px) 250px, 270px"
             className="profile-card-image"
             draggable={false}
           />

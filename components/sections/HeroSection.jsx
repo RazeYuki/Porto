@@ -1,31 +1,23 @@
 'use client';
 
-import dynamic from 'next/dynamic';
+import { ArrowDownRight, Download } from 'lucide-react';
+import { useReducedMotion } from 'framer-motion';
 
 import RunningText from '@/components/features/RunningText';
 import DecryptedText from '@/components/reactbits/DecryptedText';
 import { useLanguage } from '@/components/providers/LanguageProvider';
 
-const Scanner = dynamic(
-  () =>
-    import(
-      '@/components/features/Scanner'
-    ),
-  {
-    ssr: false,
-    loading: () => null,
-  }
-);
 
 export default function HeroSection() {
+  const reduceMotion = useReducedMotion();
   const { lang } = useLanguage();
   const content = lang === 'ID'
     ? {
-        greeting: 'Halo, saya Hamdika!',
+        greeting: 'Halo, saya Dika!',
         subtitle: 'Lulusan Informatika dengan fokus pada Machine Learning / Data Science / AI',
       }
     : {
-        greeting: "Hello, I'm Hamdika!",
+        greeting: "Hello, I'm Dika!",
         subtitle: 'Informatics Graduate focused on Machine Learning / Data Science / AI',
       };
 
@@ -36,41 +28,11 @@ export default function HeroSection() {
         relative
         isolate
         min-h-screen
-        w-screen
+        w-full
         overflow-hidden
-        snap-start
+        hero-stage
       "
     >
-      {/* ==================================================
-          SCANNER
-          ================================================== */}
-
-      <Scanner
-        className="
-          pointer-events-none
-          absolute
-          inset-0
-          z-0
-          opacity-80
-        "
-        color1="#3100f0"
-        color2="#ffbffd"
-        color3="#ffffff"
-        speed={0.42}
-        sweepSpeed={0.22}
-        sweepWidth={1.6}
-        sweepFalloff={1.8}
-        frequency={2}
-        ripple={0.2}
-        bandDensity={8}
-        lineSharpness={2.8}
-        glow={0.38}
-        brightness={0.88}
-        contrast={1.05}
-        opacity={0.78}
-        vignette={0.58}
-        mouseInteraction={false}
-      />
 
       {/* ==================================================
           HERO TEXT
@@ -81,7 +43,7 @@ export default function HeroSection() {
           pointer-events-none
           absolute
           inset-x-0
-          top-[27%]
+          top-[21%]
           z-30
           px-4
           text-center
@@ -93,21 +55,20 @@ export default function HeroSection() {
 
         <h1
           className="
-            text-4xl
+            hero-title
             font-extrabold
             leading-tight
             text-primary-text
-            md:text-6xl
           "
         >
           <DecryptedText
             key={content.greeting}
             text={content.greeting}
-            animateOn="preloader"
-            triggerOnce={false}
+            animateOn={reduceMotion ? "none" : "preloader"}
+            triggerOnce
             sequential={true}
             revealDirection="center"
-            speed={80}
+            speed={48}
             characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
             className="
               text-primary-text
@@ -128,19 +89,18 @@ export default function HeroSection() {
         <p
           className="
             mt-3
-            text-xl
+            hero-subtitle
             text-secondary-text
-            md:text-2xl
           "
         >
           <DecryptedText
             key={content.subtitle}
             text={content.subtitle}
-            animateOn="preloader"
-            triggerOnce={false}
+            animateOn={reduceMotion ? "none" : "preloader"}
+            triggerOnce
             sequential={true}
             revealDirection="start"
-            speed={45}
+            speed={20}
             characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
             className="
               text-secondary-text
@@ -153,6 +113,14 @@ export default function HeroSection() {
             "
           />
         </p>
+        <div className="pointer-events-auto mt-6 flex flex-wrap justify-center gap-3 text-sm font-semibold">
+          <a className="inline-flex items-center gap-2 rounded-full bg-primary-text px-5 py-3 text-primary-bg transition-transform hover:-translate-y-1" href="#projects">
+            {lang === 'ID' ? 'Lihat proyek' : 'View projects'} <ArrowDownRight size={16} />
+          </a>
+          <a className="inline-flex items-center gap-2 rounded-full border border-border-primary bg-primary-bg/90 px-5 py-3 text-primary-text transition-transform hover:-translate-y-1" href="/images/CVneww.pdf" download>
+            {lang === 'ID' ? 'Unduh CV' : 'Download CV'} <Download size={16} />
+          </a>
+        </div>
       </div>
 
       {/* ==================================================
@@ -165,7 +133,7 @@ export default function HeroSection() {
           pointer-events-none
           absolute
           inset-x-0
-          top-[58%]
+          top-[64%]
           z-10
           w-full
           -translate-y-1/2
@@ -176,22 +144,22 @@ export default function HeroSection() {
       >
         <RunningText
           textContent="MACHINE LEARNING / AI"
-          speed={150}
+          speed={85}
           direction="right"
           fontSizeClass="
             text-[12vw]
-            md:text-[8vw]
+            md:text-[7vw]
           "
           accentOrbs
         />
 
         <RunningText
           textContent="DEEP LEARNING · EXPERIMENT · ITERATE"
-          speed={150}
+          speed={85}
           direction="left"
           fontSizeClass="
             text-[12vw]
-            md:text-[8vw]
+            md:text-[7vw]
           "
           accentOrbs
         />
