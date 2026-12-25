@@ -96,18 +96,18 @@ const timelineData = [
 
     type: 'graduate',
 
-    title: 'Graduate',
+    title: 'Academic Completion',
 
     date: '2026',
 
     category: 'Milestone',
 
     content:
-      'Completed the undergraduate academic requirements and reached the final stage before graduation. Yudisium has been completed, with the graduation ceremony scheduled for October 2026.',
+      'Completed all undergraduate academic requirements and am currently awaiting the graduation ceremony, scheduled for October 2026.',
 
     highlightLabel: 'Academic Status',
 
-    highlight: 'Yudisium Completed',
+    highlight: 'Requirements Completed · Awaiting Graduation',
 
     related: [3, 5],
 
