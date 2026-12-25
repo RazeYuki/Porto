@@ -5,26 +5,30 @@ import { ArrowUpRight, Award, BrainCircuit, Database, GitBranch, MapPin, Sparkle
 import { useLanguage } from '@/components/providers/LanguageProvider';
 
 const highlights = [
-  { Icon: Award, value: 'SINTA 3', suffix: '', labelID: 'Penelitian terpublikasi', labelEN: 'Published research', detail: 'JAIC Vol. 9 No. 5 · First author', accent: '#a78bfa', href: 'https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/10862', external: true },
-  { Icon: Database, value: 'End-to-end', suffix: '', labelID: 'Cara saya bekerja', labelEN: 'How I work', detail: 'Data → model → evaluasi → insight yang bisa digunakan', accent: '#38bdf8', href: '#projects' },
-  { Icon: BrainCircuit, value: '3 jalur', suffix: '', labelID: 'Fokus teknis', labelEN: 'Technical focus', detail: 'Classification · Regression · Forecasting', accent: '#22d3ee', href: '#tools' },
-  { Icon: Sparkles, value: 'Applied AI', suffix: '', labelID: 'Yang saya bangun', labelEN: 'What I build', detail: 'Dashboard, aplikasi prediksi, dan eksperimen model', accent: '#818cf8', href: '#projects' },
-  { Icon: GitBranch, value: '5+', suffix: '', labelID: 'Proyek terapan', labelEN: 'Applied projects', detail: 'Akademik · Riset · Produk digital', accent: '#a78bfa', href: '#projects' },
-  { Icon: UsersRound, value: 'Curious', suffix: '', labelID: 'Sikap kerja', labelEN: 'Working mindset', detail: 'Terbuka pada feedback, iterasi, dan kolaborasi', accent: '#f472b6', href: '#contact' },
+  { Icon: UsersRound, value: 'Fresh graduate', suffix: '', labelID: 'WHO · Tentang saya', labelEN: 'WHO · About me', detail: 'Lulusan Informatika cumlaude dari Universitas AMIKOM Yogyakarta · IPK 3.51 · lahir di Jakarta, tinggal di Jogja', accent: '#f472b6', href: '#about' },
+  { Icon: Award, value: 'SINTA 3', suffix: '', labelID: 'WHAT · Yang pernah saya lakukan', labelEN: 'WHAT · What I have done', detail: 'Penulis pertama jurnal JAIC, dengan pengalaman proyek UI/UX, Android, web, dashboard, IoT, dan Machine Learning', accent: '#a78bfa', href: 'https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/10862', external: true },
+  { Icon: BrainCircuit, value: 'Now learning', suffix: '', labelID: 'WHEN · Yang sedang saya pelajari', labelEN: 'WHEN · What I am learning', detail: 'Dashboard, Business Analysis, WFM, AI Agent, dan AI Automation', accent: '#22d3ee', href: '#tools' },
+  { Icon: Sparkles, value: 'Data + impact', suffix: '', labelID: 'WHY · Yang mendorong saya', labelEN: 'WHY · What drives me', detail: 'Menggabungkan kemampuan analisis, rasa ingin tahu, dan pengalaman leadership untuk memecahkan masalah nyata', accent: '#818cf8', href: '#contact' },
+  { Icon: Database, value: 'End-to-end', suffix: '', labelID: 'HOW · Cara saya bekerja', labelEN: 'HOW · How I work', detail: 'Memahami data, menyiapkan pendekatan, membandingkan model, mengevaluasi hasil, lalu menjelaskannya dengan jelas', accent: '#38bdf8', href: '#projects' },
+  { Icon: GitBranch, value: 'Curious', suffix: '', labelID: 'WHERE · Arah berikutnya', labelEN: 'WHERE · Where I am heading', detail: 'Mendalami ekosistem data dan menggunakan AI dengan kemampuan yang semakin expert', accent: '#a78bfa', href: '#contact' },
 ];
 
 const narrative = {
   ID: [
-    ['Siapa saya', 'Saya adalah lulusan Informatika yang senang menerjemahkan data yang rumit menjadi penjelasan dan keputusan yang lebih jelas. Fokus saya berada di Machine Learning, Data Science, dan AI yang bisa digunakan untuk menyelesaikan masalah nyata.'],
-    ['Cara saya berpikir', 'Saya tidak berhenti di model yang terlihat bagus. Saya memeriksa kualitas data, membandingkan pendekatan, membaca metrik secara kritis, lalu menjelaskan batasan dan maknanya dengan bahasa yang mudah dipahami.'],
-    ['Yang saya bangun', 'Portofolio saya bergerak dari model prediksi dan forecasting hingga dashboard interaktif. Setiap proyek menjadi ruang untuk menguji hipotesis, memperbaiki workflow, dan mengubah hasil eksperimen menjadi insight.'],
-    ['Arah berikutnya', 'Saya ingin tumbuh di lingkungan yang menghargai rasa ingin tahu, dokumentasi, dan iterasi. Saya terbuka untuk peluang awal karier, kolaborasi lintas disiplin, dan proyek yang memberi dampak nyata.'],
+    ['Who · Siapa saya', 'Saya adalah fresh graduate Informatika cumlaude dari Universitas AMIKOM Yogyakarta dengan IPK 3.51. Saya lahir di Jakarta, sekarang tinggal di Yogyakarta, dan merupakan anak ketiga dari empat bersaudara.'],
+    ['What · Yang pernah saya lakukan', 'Saya pernah mengerjakan proyek UI/UX, Android, web, dashboard, aplikasi, IoT, dan Machine Learning. Saya juga menulis penelitian klasifikasi persetujuan pinjaman bank sebagai penulis pertama yang terbit di jurnal SINTA 3 untuk memenuhi syarat kelulusan skripsi.'],
+    ['When · Yang sedang saya pelajari', 'Saat ini saya sedang memperdalam dashboard, Business Analysis, WFM, AI Agent, dan AI Automation. Saya ingin memahami bagaimana teknologi AI dapat dipakai untuk membantu analisis dan pekerjaan yang nyata, bukan hanya sebagai tren.'],
+    ['Why · Yang mendorong saya', 'Saya memilih fokus pada Machine Learning dan ekosistem data karena saya menikmati proses menganalisis masalah, menemukan pola, dan menerjemahkan hasilnya menjadi insight. Pengalaman organisasi juga membentuk kemampuan leadership dan kolaborasi saya.'],
+    ['How · Cara saya bekerja', 'Saya memulai dari memahami masalah dan kualitas data, lalu menyiapkan pendekatan, membandingkan pilihan, mengevaluasi hasil, dan menjelaskan temuan beserta batasannya. Saya terus belajar melalui eksperimen, feedback, dan iterasi.'],
+    ['Where · Arah berikutnya', 'Saya ingin mendalami ekosistem data dan menjadi lebih expert dalam penggunaan AI. Saya sedang mencari pekerjaan dan lingkungan yang selaras dengan kemampuan analisis, rasa ingin tahu, leadership, serta minat saya pada Machine Learning dan Data Science.'],
   ],
   EN: [
-    ['Who I am', 'I am an Informatics graduate who enjoys turning complex data into clearer explanations and better decisions. My focus is Machine Learning, Data Science, and AI that can be applied to real problems.'],
-    ['How I think', 'I do not stop at a model that looks good. I inspect data quality, compare approaches, read metrics critically, and communicate both the meaning and limitations of the result.'],
-    ['What I build', 'My portfolio spans prediction models, forecasting experiments, and interactive dashboards. Each project is a space to test hypotheses, improve workflows, and turn experiments into useful insight.'],
-    ['Where I am heading', 'I want to grow in an environment that values curiosity, documentation, and iteration. I am open to early-career opportunities, cross-disciplinary collaboration, and work with practical impact.'],
+    ['Who · About me', 'I am a cum laude Informatics graduate from Universitas AMIKOM Yogyakarta with a 3.51 GPA. I was born in Jakarta, now live in Yogyakarta, and am the third of four siblings.'],
+    ['What · What I have done', 'I have worked on UI/UX, Android, web, dashboard, application, IoT, and Machine Learning projects. I also published bank loan approval classification research as first author in an SINTA 3 journal for my undergraduate thesis.'],
+    ['When · What I am learning', 'I am currently deepening my skills in dashboards, Business Analysis, WFM, AI Agents, and AI Automation. I want to understand how AI can support real analysis and work, beyond being a trend.'],
+    ['Why · What drives me', 'I chose to focus on Machine Learning and the data ecosystem because I enjoy analyzing problems, finding patterns, and turning results into useful insight. My organizational experience also shaped my leadership and collaboration skills.'],
+    ['How · How I work', 'I start by understanding the problem and the data quality, then prepare an approach, compare options, evaluate results, and explain both findings and limitations. I keep learning through experiments, feedback, and iteration.'],
+    ['Where · Where I am heading', 'I want to deepen my understanding of the data ecosystem and become more expert in using AI. I am looking for work and an environment aligned with my analytical skills, curiosity, leadership, and interest in Machine Learning and Data Science.'],
   ],
 };
 
