@@ -1,10 +1,12 @@
 ﻿'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Award, BrainCircuit, Database, GitBranch, MapPin, Sparkles, UsersRound } from 'lucide-react';
+import { ArrowUpRight, Award, BookOpenCheck, BrainCircuit, Database, GitBranch, GraduationCap, MapPin, Sparkles, UsersRound } from 'lucide-react';
 import { useLanguage } from '@/components/providers/LanguageProvider';
 
 const highlights = [
+  { Icon: GraduationCap, value: '3.51', suffix: '/ 4.00', labelID: 'Fondasi akademik', labelEN: 'Academic foundation', detail: 'Informatika · Universitas AMIKOM Yogyakarta', accent: '#38bdf8', href: '#behind-code' },
+  { Icon: BookOpenCheck, value: '900', suffix: '+', labelID: 'Jam belajar intensif', labelEN: 'Intensive learning hours', detail: 'Bangkit Academy · Machine Learning Cohort 2024', accent: '#60a5fa', href: '#certificates' },
   { Icon: Award, value: 'SINTA 3', suffix: '', labelID: 'Penelitian terpublikasi', labelEN: 'Published research', detail: 'JAIC Vol. 9 No. 5 · First author', accent: '#a78bfa', href: 'https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/10862', external: true },
   { Icon: Database, value: 'End-to-end', suffix: '', labelID: 'Cara saya bekerja', labelEN: 'How I work', detail: 'Data → model → evaluasi → insight yang bisa digunakan', accent: '#38bdf8', href: '#projects' },
   { Icon: BrainCircuit, value: '3 jalur', suffix: '', labelID: 'Fokus teknis', labelEN: 'Technical focus', detail: 'Classification · Regression · Forecasting', accent: '#22d3ee', href: '#tools' },
