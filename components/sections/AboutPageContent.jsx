@@ -1,48 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Github, Instagram, Linkedin, Mail, MapPin, Download } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import ProfileCard from '@/components/reactbits/ProfileCard';
-import ChromaGrid from '@/components/reactbits/ChromaGrid';
 import { useLanguage } from '@/components/providers/LanguageProvider';
-
-const CONNECT_ITEMS = [
-  {
-    label: 'GitHub',
-    icon: <Github />,
-    url: 'https://github.com/RazeYuki',
-    borderColor: 'rgba(148, 163, 184, 0.45)',
-  },
-
-  {
-    label: 'LinkedIn',
-    icon: <Linkedin />,
-    url: 'https://www.linkedin.com/in/hamdika-putra-8a9b5629a/',
-    borderColor: 'rgba(148, 163, 184, 0.45)',
-  },
-
-  {
-    label: 'Instagram',
-    icon: <Instagram />,
-    url: 'https://www.instagram.com/hmdkaptr_/',
-    borderColor: 'rgba(148, 163, 184, 0.45)',
-  },
-
-  {
-    label: 'Email',
-    icon: <Mail />,
-    url: 'https://mail.google.com/mail/?view=cm&fs=1&to=hmdkaptr@gmail.com',
-    borderColor: 'rgba(148, 163, 184, 0.45)',
-  },
-];
 
 export default function AboutPageContent() {
   const id = useLanguage().lang === 'ID';
-  const facts = [
-    ['3.51 / 4.00', id ? 'IPK Informatika' : 'Informatics GPA'],
-    ['900+', id ? 'Jam pelatihan Bangkit' : 'Bangkit training hours'],
-    ['JAIC', id ? 'Publikasi sebagai penulis pertama' : 'First-author publication'],
-  ];
   return (
     <section id="about" className="bg-primary-bg px-5 py-16 text-primary-text sm:px-8 lg:px-12 lg:py-24">
       <div className="mx-auto max-w-6xl">
@@ -63,18 +27,6 @@ export default function AboutPageContent() {
                 ? 'Melalui Bangkit Academy dan penelitian klasifikasi persetujuan pinjaman bank, saya mengembangkan pengalaman dari pengolahan data hingga evaluasi model. Saya terbuka untuk kolaborasi dan peluang awal karier.'
                 : 'Through Bangkit Academy and research on bank loan approval classification, I developed experience from data preparation to model evaluation. I am open to collaboration and early-career opportunities.'}</p>
             </motion.div>
-            <dl className="my-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {facts.map(([value, label], index) => (
-                <motion.div key={value} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .07 }} className="rounded-2xl border border-border-primary bg-secondary-bg p-4">
-                  <dt className="text-sm leading-5 text-secondary-text">{label}</dt>
-                  <dd className="mt-2 text-xl font-bold tracking-tight">{value}</dd>
-                </motion.div>
-              ))}
-            </dl>
-            <div className="about-socials">
-              <ChromaGrid items={CONNECT_ITEMS} columns={4} rows={1} radius={180} damping={.45} fadeOut={.6} />
-            </div>
-            <a href="/images/CVneww.pdf" download className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary-text px-5 py-3 text-sm font-semibold text-primary-bg"><Download size={16} />{id ? 'Unduh CV' : 'Download CV'}</a>
           </div>
         </div>
       </div>
