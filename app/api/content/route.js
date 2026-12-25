@@ -4,7 +4,6 @@ import { createClient } from '@/lib/supabase/server';
 export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return NextResponse.json({ projects: [], certificates: [] });
   const type = new URL(request.url).searchParams.get('type');
   const supabase = await createClient();
   const result = {};

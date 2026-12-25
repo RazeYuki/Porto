@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
+import { ADMIN_EMAIL, SUPABASE_ANON_KEY, SUPABASE_URL } from './lib/supabase/config';
 
 export async function middleware(request) {
   // The page itself must remain reachable so it can render the login form;
   // only admin API mutations are blocked at the edge.
   const isProtected = request.nextUrl.pathname.startsWith('/api/admin');
-  if (!isProtected || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return NextResponse.next();
+  if (!isProtected) return NextResponse.next();
 
   let response = NextResponse.next({ request });
-  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+  const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     cookies: {
       getAll() { return request.cookies.getAll(); },
       setAll(cookiesToSet) {
@@ -19,7 +20,7 @@ export async function middleware(request) {
     },
   });
   const { data: { user } } = await supabase.auth.getUser();
-  const allowed = user?.email?.toLowerCase() === (process.env.ADMIN_EMAIL || 'hmdkaptr@gmail.com').toLowerCase();
+  const allowed = user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
   if (!allowed) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }

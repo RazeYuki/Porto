@@ -17,7 +17,7 @@ function toPayload(type, form) {
 }
 
 export default function AdminPage() {
-  const [supabase] = useState(() => process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? createClient() : null);
+  const [supabase] = useState(() => createClient());
   const [session, setSession] = useState(null);
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState('hmdkaptr@gmail.com');
@@ -90,7 +90,6 @@ export default function AdminPage() {
     setItems(refreshed.items || []);
   }
 
-  if (!supabase) return <main className="grid min-h-screen place-items-center bg-[#08090b] px-5 text-white"><div className="w-full max-w-md rounded-3xl border border-amber-300/20 bg-amber-300/[.05] p-8"><ShieldCheck className="mb-5 text-amber-300" /><h1 className="text-2xl font-bold">Admin belum dikonfigurasi</h1><p className="mt-3 text-sm leading-6 text-white/60">Tambahkan NEXT_PUBLIC_SUPABASE_URL dan NEXT_PUBLIC_SUPABASE_ANON_KEY di file environment lokal atau Vercel, lalu buka kembali halaman ini.</p></div></main>;
   if (!session) return <main className="grid min-h-screen place-items-center bg-[#08090b] px-5 text-white"><form onSubmit={login} className="w-full max-w-md rounded-3xl border border-white/10 bg-white/[.04] p-8 shadow-2xl"><div className="mb-8 flex items-center gap-3"><ShieldCheck className="text-cyan-300" /><div><p className="text-xs uppercase tracking-[.2em] text-cyan-300">Private area</p><h1 className="mt-1 text-2xl font-bold">Portfolio Admin</h1></div></div><label className="text-sm text-white/60">Admin email<input value={email} onChange={(e) => setEmail(e.target.value)} type="email" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 p-3 text-white outline-none focus:border-cyan-300" /></label><label className="mt-4 block text-sm text-white/60">Password<input value={password} onChange={(e) => setPassword(e.target.value)} type="password" className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 p-3 text-white outline-none focus:border-cyan-300" /></label>{error && <p className="mt-4 text-sm text-rose-300">{error}</p>}<button className="mt-6 w-full rounded-xl bg-white px-4 py-3 font-semibold text-black">Sign in</button><p className="mt-5 text-xs leading-5 text-white/40">Halaman ini hanya dapat digunakan oleh akun admin yang emailnya terdaftar di Supabase Auth.</p></form></main>;
 
   const fields = type === 'projects' ? [['title', 'Judul project'], ['slug', 'Slug unik'], ['category', 'Kategori'], ['year', 'Tahun'], ['link', 'Link project'], ['image_url', 'URL gambar'], ['metric_value', 'Highlight angka'], ['metric_label', 'Label highlight'], ['stack', 'Tech stack (pisahkan koma)'], ['overview', 'Deskripsi']] : [['title', 'Judul sertifikat'], ['category', 'Kategori: Technical & Learning / Programs / Organizations'], ['issuer', 'Penerbit'], ['year', 'Tahun'], ['image_url', 'URL gambar'], ['file_url', 'URL file PDF'], ['skills', 'Skills (pisahkan koma)'], ['description', 'Deskripsi']];
